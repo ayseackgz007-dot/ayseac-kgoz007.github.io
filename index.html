@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayşe Açıkgöz | Otonom Sistemler Teknikeri</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Renk Değişkenleri ve Temel Ayarlar */
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #0284c7;
+            --accent-light: #e0f2fe;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        }
+
+        /* Koyu Tema Renkleri */
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-light: #0c4a6e;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Üst Navigasyon Çubuğu */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: 1px solid var(--border);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            padding: 0.45rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            color: #ffffff;
+        }
+
+        /* Ana Kapsayıcı */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Kart Yapısı (4 Ana Bölüm İçin) */
+        section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-light);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* 1. Bölüm: Hakkımda (Hero) */
+        .hero-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .hero-bio {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            text-align: justify;
+        }
+
+        /* 2. Bölüm: Eğitim & Beceriler Izgarası */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .edu-box {
+            padding: 1rem;
+            background-color: var(--bg-color);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .edu-box h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .edu-box p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .badge-group {
+            margin-top: 1rem;
+        }
+
+        .badge-group h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.6rem;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            background-color: var(--accent-light);
+            color: var(--accent);
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-soft {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        /* 3. Bölüm: Deneyim & Sertifikalar */
+        .timeline-item {
+            padding-left: 1rem;
+            border-left: 2px solid var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* 4. Bölüm: İletişim & Dil */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .contact-card {
+            padding: 1rem;
+            background-color: var(--bg-color);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .contact-card span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-card a, .contact-card strong {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .contact-card a:hover {
+            color: var(--accent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 0.75rem;
+                padding: 1rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .hero-header h1 {
+                font-size: 1.75rem;
+            }
+        }
+
+        /* Yazdırma / PDF Çıktısı Ayarları */
+        @media print {
+            nav, footer, .nav-actions {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff;
+                color: #000000;
+            }
+            .container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+                gap: 1rem;
+            }
+            section {
+                box-shadow: none;
+                border: 1px solid #cbd5e1;
+                padding: 1.25rem;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Menü -->
+    <nav>
+        <div class="nav-brand">AYŞE AÇIKGÖZ</div>
+        <div class="nav-links">
+            <a href="#hakkimda">Hakkımda</a>
+            <a href="#egitim-beceriler">Eğitim & Beceriler</a>
+            <a href="#projeler-sertifikalar">Projeler & Sertifikalar</a>
+            <a href="#iletisim">İletişim</a>
+        </div>
+        <div class="nav-actions">
+            <button id="themeToggle" onclick="toggleTheme()">🌙 Koyu Tema</button>
+            <button class="btn-primary" onclick="window.print()">📄 PDF İndir</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+        <!-- 1. BÖLÜM: HAKKIMDA -->
+        <section id="hakkimda">
+            <div class="hero-header">
+                <h1>AYŞE AÇIKGÖZ</h1>
+                <div class="hero-subtitle">Otonom Sistemler Teknikeri (Adayı)</div>
+                <div class="hero-meta">
+                    <span>📍 Antalya, Türkiye</span>
+                    <span>📧 ayse.ackgz007@gmail.com</span>
+                    <span>📞 0537 608 6830</span>
+                </div>
+            </div>
+            <p class="hero-bio">
+                Mehmet Akif Ersoy Üniversitesi Otonom Sistemler Teknikerliği bölümünde eğitimine devam eden, otonom teknolojiler, yazılım geliştirme ve bilgisayar destekli tasarım konularında kendisini geliştirmeye istekli bir tekniker adayıyım. C, C++, AutoCAD ve SolidWorks gibi teknik araçlarda temel ve orta düzey bilgiye sahip olup analitik düşünme yeteneğim ve güçlü takım çalışması becerilerimle zorlu projelerde sorumluluk almaya hazırım. Teori ile pratiği birleştirmek ve otonom sistemler alanında deneyim kazanmak amacıyla staj olanağı aramaktayım.
+            </p>
+        </section>
+
+        <!-- 2. BÖLÜM: EĞİTİM VE BECERİLER -->
+        <section id="egitim-beceriler">
+            <h2 class="section-title">🎓 Eğitim & Teknik Beceriler</h2>
+            <div class="grid-2">
+                <!-- Sol Sütun: Eğitim -->
+                <div>
+                    <div class="edu-box">
+                        <h3>Mehmet Akif Ersoy Üniversitesi</h3>
+                        <p><strong>Otonom Sistemler Teknikerliği</strong></p>
+                        <p>Ön Lisans Programı • Devam Ediyor</p>
+                    </div>
+
+                    <div class="badge-group" style="margin-top: 1.5rem;">
+                        <h4>Yabancı Dil</h4>
+                        <div class="badges">
+                            <span class="badge badge-soft">İngilizce — Temel Seviye (A1/A2)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Sütun: Beceriler -->
+                <div>
+                    <div class="badge-group" style="margin-top: 0;">
+                        <h4>Yazılım & Programlama</h4>
+                        <div class="badges">
+                            <span class="badge">C</span>
+                            <span class="badge">C++</span>
+                        </div>
+                    </div>
+
+                    <div class="badge-group">
+                        <h4>Tasarım & CAD</h4>
+                        <div class="badges">
+                            <span class="badge">AutoCAD</span>
+                            <span class="badge">SolidWorks</span>
+                        </div>
+                    </div>
+
+                    <div class="badge-group">
+                        <h4>Uzmanlık & Kişisel Beceriler</h4>
+                        <div class="badges">
+                            <span class="badge badge-soft">Otonom Sistemler</span>
+                            <span class="badge badge-soft">Sensör Entegrasyonu</span>
+                            <span class="badge badge-soft">Analitik Düşünme</span>
+                            <span class="badge badge-soft">Takım Çalışması</span>
+                            <span class="badge badge-soft">Problem Çözme</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BÖLÜM: PROJELER VE SERTİFİKALAR -->
+        <section id="projeler-sertifikalar">
+            <h2 class="section-title">🚀 Projeler & Sertifikalar</h2>
+            
+            <div class="timeline-item">
+                <h3>TEKNOFEST Yarışma Başvurusu & Proje Geliştirme Süreci</h3>
+                <p>
+                    Otonom sistemler odaklı proje fikri geliştirme, sistem tasarımı ve teknik dokümantasyon süreçlerinde aktif rol alındı. Ekip içi görev dağılımı ve mühendislik problem çözme aşamalarında deneyim kazanıldı.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>İş Sağlığı ve Güvenliği (İSG) Sertifikası</h3>
+                <p>
+                    Endüstriyel çalışma ortamları, atölye güvenliği ve iş sağlığı standartları kapsamında temel İSG eğitimi başarıyla tamamlandı.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. BÖLÜM: İLETİŞİM -->
+        <section id="iletisim">
+            <h2 class="section-title">📬 İletişim Bilgileri</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <span>E-posta Adresi</span>
+                    <a href="mailto:ayse.ackgz007@gmail.com">ayse.ackgz007@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <span>Telefon Numarası</span>
+                    <a href="tel:+905376086830">0537 608 6830</a>
+                </div>
+                <div class="contact-card">
+                    <span>Konum</span>
+                    <strong>Antalya, Türkiye</strong>
+                </div>
+                <div class="contact-card">
+                    <span>Referanslar</span>
+                    <strong>Talep edildiğinde paylaşılacaktır.</strong>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Ayşe Açıkgöz • Staj Başvuruları İçin Hazırlanmıştır
+    </footer>
+
+    <script>
+        // Açık / Koyu Tema Değiştirme Fonksiyonu
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggle');
+            const currentTheme = body.getAttribute('data-theme');
+
+            if (currentTheme === 'dark') {
+                body.removeAttribute('data-theme');
+                btn.textContent = '🌙 Koyu Tema';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                btn.textContent = '☀️ Açık Tema';
+            }
+        }
+    </script>
+</body>
+</html>
